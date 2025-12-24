@@ -2,13 +2,12 @@ pipeline {
     agent any
 
     stages {
-
         stage('Setup Environment') {
             steps {
                 sh '''
-                    # Install Python and required system packages
-                    apt-get update
-                    apt-get install -y python3 python3-pip python3-venv
+                # In a real setup, we would use a Docker agent with Python installed.
+                # For this simple lab, we install Python directly in the Jenkins container.
+                apt-get update && apt-get install -y python3 python3-pip python3-venv
                 '''
             }
         }
@@ -16,10 +15,9 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 sh '''
-                    python3 -m venv venv
-                    . venv/bin/activate
-                    pip install --upgrade pip
-                    pip install -r requirements.txt
+                python3 -m venv venv
+                . venv/bin/activate
+                pip install -r requirements.txt
                 '''
             }
         }
@@ -27,9 +25,9 @@ pipeline {
         stage('Linting') {
             steps {
                 sh '''
-                    . venv/bin/activate
-                    # Fail build on linting errors
-                    ruff check .
+                . venv/bin/activate
+                # Stop the build if there are linting errors
+                ruff check .
                 '''
             }
         }
@@ -37,8 +35,8 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                    . venv/bin/activate
-                    pytest tests/
+                . venv/bin/activate
+                pytest tests/
                 '''
             }
         }

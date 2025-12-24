@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    user: root
+    container_name: jenkins
+    ports:
+      - "9090:8080"     # Jenkins Web UI
+      - "50000:50000"   # Agent port
+    environment:
+      - JAVA_OPTS=-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
+    volumes:
+      - ./jenkins_home:/var/jenkins_home
+      - ./:/app
+    working_dir: /app

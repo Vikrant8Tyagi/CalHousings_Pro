@@ -1,7 +1,7 @@
 services:
-  jenkins:
+   jenkins:
     image: jenkins/jenkins:lts
-    user: root   # Run as root to allow installing Python/tools
+    user: root # Run as root to allow installing python easily in this lab
     ports:
       - "8080:8080"
       - "50000:50000"
@@ -10,6 +10,6 @@ services:
       - JAVA_OPTS=-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
     volumes:
       - ./jenkins_home:/var/jenkins_home
-      # Mount project directory so Jenkins can access the code
+      # We mount the current project directory so Jenkins can see our code
       - ./:/app
     working_dir: /app
