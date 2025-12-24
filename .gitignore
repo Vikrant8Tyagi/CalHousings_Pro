@@ -1,0 +1,14 @@
+# Data
+data/
+*.parquet
+.venv/
+# Python Environment
+venv/
+__pycache__/
+*.pyc
+4
+# IDEs
+.vscode/
+.idea/
+# CI/CD
+jenkins_home/
